@@ -1,6 +1,9 @@
 target/
 
 .vscode/.copilot-plugin
+config/local/
+
+.idea/
 
 # The following files are generated/updated by Hilla
 node_modules/

@@ -8,6 +8,7 @@ export const config: ViewConfig = {
     title: key`about.menuTitle`,
   },
   title: key`about.viewTitle`,
+  loginRequired: true,
 };
 
 export default function AboutView() {

@@ -8,6 +8,7 @@ export const config: ViewConfig = {
     title: key`home.menuTitle`,
   },
   title: key`home.viewTitle`,
+  loginRequired: true,
 };
 
 export default function HomeView() {

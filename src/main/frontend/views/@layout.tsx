@@ -1,7 +1,8 @@
 import { createMenuItems, useViewConfig } from '@vaadin/hilla-file-router/runtime.js';
 import { i18n, key, translate } from '@vaadin/hilla-react-i18n';
 import { effect, signal } from '@vaadin/hilla-react-signals';
-import { AppLayout, DrawerToggle, Icon, SideNav, SideNavItem } from '@vaadin/react-components';
+import { AppLayout, Button, DrawerToggle, Icon, SideNav, SideNavItem } from '@vaadin/react-components';
+import { useAuth } from 'Frontend/utils/auth';
 import { Suspense, useEffect } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router';
 
@@ -21,6 +22,7 @@ export default function MainLayout() {
   const currentTitle = useViewConfig()?.title;
   const navigate = useNavigate();
   const location = useLocation();
+  const { state, logout } = useAuth();
 
   useEffect(() => {
     if (currentTitle) {
@@ -42,6 +44,16 @@ export default function MainLayout() {
             ))}
           </SideNav>
         </header>
+        <footer className="flex flex-col p-m gap-m" slot="drawer">
+          {state.user ? (
+            <>
+              <div className="flex items-center gap-s">{state.user.name}</div>
+              <Button onClick={logout}>Sign out</Button>
+            </>
+          ) : (
+            <a href="/login">Sign in</a>
+          )}
+        </footer>
       </div>
 
       <DrawerToggle slot="navbar" aria-label="Menu toggle"></DrawerToggle>
