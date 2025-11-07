@@ -1,29 +1,23 @@
 package com.example.application.security;
 
-import java.util.Collection;
-import java.util.Collections;
-
 import jakarta.annotation.Nonnull;
+import org.springframework.security.oauth2.jwt.Jwt;
 
 public class UserInfo {
 
     @Nonnull
-    private String name;
+    private String username;
+
+    public UserInfo(Jwt jwt) {
+        this.username = jwt.getSubject();
+    }
 
     @Nonnull
-    private Collection<String> authorities;
-
-    public UserInfo(String name, Collection<String> authorities) {
-        this.name = name;
-        this.authorities = Collections.unmodifiableCollection(authorities);
+    public String getUsername() {
+        return username;
     }
 
-    public String getName() {
-        return name;
+    public void setUsername(@Nonnull String username) {
+        this.username = username;
     }
-
-    public Collection<String> getAuthorities() {
-        return authorities;
-    }
-
 }

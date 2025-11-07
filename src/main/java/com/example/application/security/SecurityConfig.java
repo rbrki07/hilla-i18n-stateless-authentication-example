@@ -11,10 +11,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
-import org.springframework.security.core.userdetails.User;
 import org.springframework.security.oauth2.jose.jws.JwsAlgorithms;
-import org.springframework.security.provisioning.InMemoryUserDetailsManager;
-import org.springframework.security.provisioning.UserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 
 import com.vaadin.flow.spring.security.VaadinAwareSecurityContextHolderStrategyConfiguration;
@@ -36,8 +33,8 @@ public class SecurityConfig {
         http.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
 
         http.with(VaadinSecurityConfigurer.vaadin(), configurer -> {
-            // use a custom login view and redirect to root on logout
-            configurer.loginView("/login");
+            // use OAuth login page (Keycloak)
+            configurer.oauth2LoginPage("/oauth2/authorization/keycloak");
         });
 
         // Enable stateless authentication
@@ -48,14 +45,5 @@ public class SecurityConfig {
                         .and().issuer("com.example.application").expiresIn(3600));
 
         return http.build();
-    }
-
-    @Bean
-    public UserDetailsManager userDetailsService() {
-        // Configure users and roles in memory
-        return new InMemoryUserDetailsManager(
-                // the {noop} prefix tells Spring that the password is not encoded
-                User.withUsername("user").password("{noop}user").roles("USER").build(),
-                User.withUsername("admin").password("{noop}admin").roles("ADMIN", "USER").build());
     }
 }

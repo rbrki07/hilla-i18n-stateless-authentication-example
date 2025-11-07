@@ -1,31 +1,25 @@
 package com.example.application.security;
 
-import java.util.List;
-import java.util.stream.Collectors;
+import java.util.Optional;
 
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.GrantedAuthority;
+import com.vaadin.flow.server.auth.AnonymousAllowed;
+import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 
 import com.vaadin.hilla.BrowserCallable;
 
-import jakarta.annotation.Nonnull;
-import jakarta.annotation.security.PermitAll;
+import org.springframework.security.oauth2.jwt.Jwt;
 
 @BrowserCallable
+@AnonymousAllowed
 public class UserInfoService {
 
-    @PermitAll
-    @Nonnull
-    public UserInfo getUserInfo() {
-        Authentication auth = SecurityContextHolder.getContext()
-                .getAuthentication();
-
-        final List<String> authorities = auth.getAuthorities().stream()
-                .map(GrantedAuthority::getAuthority)
-                .collect(Collectors.toList());
-
-        return new UserInfo(auth.getName(), authorities);
+    public Optional<UserInfo> getUserInfo() {
+        SecurityContext context = SecurityContextHolder.getContext();
+        Object principal = context.getAuthentication().getPrincipal();
+        if (principal instanceof Jwt jwt) {
+            return Optional.of(new UserInfo(jwt));
+        }
+        return Optional.empty();
     }
-
 }

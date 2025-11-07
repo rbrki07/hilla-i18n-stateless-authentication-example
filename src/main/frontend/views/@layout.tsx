@@ -47,11 +47,11 @@ export default function MainLayout() {
         <footer className="flex flex-col p-m gap-m" slot="drawer">
           {state.user ? (
             <>
-              <div className="flex items-center gap-s">{state.user.name}</div>
+              <div className="flex items-center gap-s">{state.user.username}</div>
               <Button onClick={logout}>Sign out</Button>
             </>
           ) : (
-            <a href="/login">Sign in</a>
+            <a href="/oauth2/authorization/keycloak">Sign in</a>
           )}
         </footer>
       </div>
