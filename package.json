@@ -12,7 +12,7 @@
     "@vaadin/hilla-react-auth": "24.9.4",
     "@vaadin/hilla-react-crud": "24.9.4",
     "@vaadin/hilla-react-form": "24.9.4",
-    "@vaadin/hilla-react-i18n": "24.9.4",
+    "@vaadin/hilla-react-i18n": "^24.9.4",
     "@vaadin/hilla-react-signals": "24.9.4",
     "@vaadin/polymer-legacy-adapter": "24.9.4",
     "@vaadin/react-components": "24.9.4",
@@ -51,6 +51,7 @@
     "@vitejs/plugin-react": "4.7.0",
     "glob": "11.0.3",
     "magic-string": "0.30.19",
+    "prettier": "3.3.3",
     "rollup-plugin-brotli": "3.1.0",
     "rollup-plugin-visualizer": "5.14.0",
     "strip-css-comments": "5.0.0",
@@ -60,8 +61,7 @@
     "vite-plugin-checker": "0.10.3",
     "workbox-build": "7.3.0",
     "workbox-core": "7.3.0",
-    "workbox-precaching": "7.3.0",
-    "prettier": "3.3.3"
+    "workbox-precaching": "7.3.0"
   },
   "vaadin": {
     "dependencies": {
@@ -124,7 +124,7 @@
       "workbox-core": "7.3.0",
       "workbox-precaching": "7.3.0"
     },
-    "hash": "db7978a8d0521e104a061773165b0e6549177684d09c1e91d2e926420e3e3e36"
+    "hash": "165f0d66c850b53ace24349b7c6c831595e95c820695859b1218ae7563928032"
   },
   "overrides": {
     "@vaadin/bundles": "$@vaadin/bundles",
